@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+    <body>
+        <h1>Welcome Chitts</h1>
+        <h2>Here are your investors</h2>
+        
+        <div id="investors"> 
+        </div>
+
+        <script>
+
+        async function getInvestors(){
+            try{
+
+        const investorsDiv =  document.getElementById("investors")
+        investorsDiv.textContent="loading investors..."
+
+        const response = await fetch("/profiles")
+        if(!response.ok){
+
+            throw new Error("failed to get investores")
+        }
+
+        const data = await response.json()
+        if(!data||!data.length===0){
+         investorsDiv.textContent="failed to fetch investors "
+        return
+
+        }
+        else{
+          investorsDiv.innerHTML=""
+            data.forEach(investor=>{
+            const i= document.createElement("p")
+            i.textContent=`${investor.first_name}| ${investor.email}|${investor.phone}`
+            investorsDiv.appendChild(i)
+            })
+        }
+
+        return data
+
+            }catch(error){
+                console.error("failed to get investos")
+                document.getElementById("investors").textContent=
+                "failed to fetch investors"
+            }
+        }
+       window.addEventListener("DOMContentLoaded",getInvestors())
+        </script>
+    </body>
+</html>
